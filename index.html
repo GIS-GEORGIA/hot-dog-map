@@ -2,31 +2,34 @@
 <html lang="ka">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff6e3" />
+    <meta name="description" content="ცხელი ძაღლის რუკა: სერიალის ადგილები, გეო ქვიზი და საზოგადოების შეთავაზებები" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Hot Dog Map</title>
-    <link rel="stylesheet" href="src/style.css" />
+    <title>ცხელი ძაღლის რუკა</title>
   </head>
   <body>
-    <div id="app">
-      <header class="topbar">
-        <h1 class="brand">🌭 Hot Dog Map</h1>
-        <div class="controls">
-          <select id="lang-switch" aria-label="Language">
-            <option value="ka">ქართული</option>
-            <option value="en">English</option>
-          </select>
-          <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
-          <button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+    <header class="topbar">
+      <div class="brand">
+        <span aria-hidden="true">🌭</span>
+        <div>
+          <h1 id="brand-name"></h1>
+          <p id="brand-tagline"></p>
         </div>
-      </header>
-      <aside id="sidebar" class="sidebar">
-        <div class="stats" id="stats"></div>
-        <div class="filters" id="filters"></div>
-      </aside>
-      <main id="map"></main>
-    </div>
+      </div>
+      <div class="controls">
+        <button id="lang-switch" class="icon-btn" type="button"></button>
+        <button id="theme-toggle" class="icon-btn" type="button">🌓</button>
+      </div>
+    </header>
+    <main>
+      <section id="view-map" class="view view-map"></section>
+      <section id="view-quiz" class="view" hidden></section>
+      <section id="view-explore" class="view" hidden></section>
+      <div id="load-error" class="load-error" hidden></div>
+    </main>
+    <nav id="nav" class="bottom-nav"></nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test test/*.test.js",
     "kml2geojson": "node scripts/kml2geojson.mjs",
     "download-images": "node scripts/download-images.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-georgian": "^6.0.0",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3"
   },
