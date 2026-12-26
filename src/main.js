@@ -7,6 +7,7 @@ import { h } from './ui/dom.js'
 import { createMapView } from './ui/mapview.js'
 import { createQuizView } from './ui/quizview.js'
 import { renderExplore } from './ui/explore.js'
+import { setupInstall } from './ui/install.js'
 
 const VIEWS = ['map', 'quiz', 'explore']
 const ICONS = { map: '🗺️', quiz: '🎯', explore: '🌭' }
@@ -14,6 +15,8 @@ const $ = (id) => document.getElementById(id)
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 let theme = localStorage.getItem('theme') || (darkQuery.matches ? 'dark' : 'light')
 let mapView, quizView, drawExplore
+// Registered at once: the browser may offer installation before the data loads.
+const labelInstall = setupInstall($('install'))
 
 const ctx = {
   places: [],
@@ -69,6 +72,7 @@ function applyTheme() {
 function applyLang() {
   document.documentElement.lang = getLang()
   document.title = t('app_name')
+  labelInstall()
   $('brand-name').textContent = t('app_name')
   $('brand-tagline').textContent = t('tagline')
   $('lang-switch').textContent = t('switch_to')

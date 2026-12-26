@@ -71,6 +71,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 700;
 }
 
+.icon-btn.install { padding: 0 0.7rem; background: var(--yellow); border-color: var(--yellow); color: #2b1d16; white-space: nowrap; }
+.controls { flex: none; }
+
 main { flex: 1; min-height: 0; position: relative; }
 .view { position: absolute; inset: 0; overflow-y: auto; }
 .view-map { overflow: hidden; isolation: isolate; }

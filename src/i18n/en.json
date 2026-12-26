@@ -117,5 +117,8 @@
   "verdict_mid": "Nice! Another round?",
   "verdict_low": "Browse the map and try again.",
   "load_error": "Couldn't load the data. Check your connection.",
-  "retry": "Try again"
+  "retry": "Try again",
+  "install": "Install app",
+  "install_short": "Install",
+  "install_ios": "In Safari, tap the Share button (□↑), then choose “Add to Home Screen”."
 }

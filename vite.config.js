@@ -22,7 +22,16 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json,geojson,woff2}']
+        // Photos are not downloaded up front; each is stored when first shown.
+        globPatterns: ['**/*.{js,css,html,svg,png,json,geojson,woff2}'],
+        globIgnores: ['images/**'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/hot-dog-map/images/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'place-photos', expiration: { maxEntries: 200 } }
+          }
+        ]
       }
     })
   ]
