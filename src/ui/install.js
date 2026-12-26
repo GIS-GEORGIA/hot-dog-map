@@ -32,7 +32,7 @@ export function setupInstall(button) {
   })
 
   return () => {
-    button.textContent = `⤓ ${t('install_short')}`
+    button.replaceChildren('📲', h('span', {}, ` ${t('install_short')}`))
     button.setAttribute('aria-label', t('install'))
   }
 }

@@ -73,6 +73,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .icon-btn.install { padding: 0 0.7rem; background: var(--yellow); border-color: var(--yellow); color: #2b1d16; white-space: nowrap; }
 .controls { flex: none; }
+@media (max-width: 420px) {
+  /* Narrow phones: icon only, so the app name keeps its room. */
+  .icon-btn.install { padding: 0; font-size: 1.1rem; }
+  .install span { display: none; }
+  .brand p { display: none; }
+}
 
 main { flex: 1; min-height: 0; position: relative; }
 .view { position: absolute; inset: 0; overflow-y: auto; }
